@@ -119,6 +119,20 @@ def _image_to_part(image_path: Path, mime_type: str | None = None) -> types.Part
             mime_type = "image/webp"
         else:
             mime_type = "image/png"
+
+    # Downscale oversized raw workshop photos (>1600px) in memory to avoid OOM on 512MB hosts
+    try:
+        with Image.open(image_path) as img:
+            transposed = ImageOps.exif_transpose(img)
+            if max(transposed.size) > 1600:
+                rgb = transposed.convert("RGB")
+                rgb.thumbnail((1600, 1600), Image.Resampling.LANCZOS)
+                buf = io.BytesIO()
+                rgb.save(buf, format="JPEG", quality=90)
+                return types.Part.from_bytes(data=buf.getvalue(), mime_type="image/jpeg")
+    except Exception:
+        pass
+
     return types.Part.from_bytes(data=image_path.read_bytes(), mime_type=mime_type)
 
 
@@ -366,7 +380,8 @@ def run_generation_pipeline(
         _generate_single_view(client, raw_paths, side_prompt, side_path)
         return piece_idx, front_path, side_path
 
-    with ThreadPoolExecutor(max_workers=3) as executor:
+    max_workers = max(1, int(os.getenv("MAX_IMAGE_WORKERS", "2")))
+    with ThreadPoolExecutor(max_workers=max_workers) as executor:
         futures = {
             executor.submit(_render_piece, idx, grp): idx
             for idx, grp in enumerate(active_groups, start=1)

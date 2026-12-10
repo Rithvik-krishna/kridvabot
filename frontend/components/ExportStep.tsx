@@ -88,9 +88,23 @@ export function ExportStep({
         }
       } catch (err) {
         if (cancelled) return;
-        setPollError(
-          err instanceof Error ? err.message : "Failed to fetch job status."
-        );
+        const msg =
+          err instanceof Error ? err.message : "Failed to fetch job status.";
+        if (msg.toLowerCase().includes("job not found")) {
+          setStatus((prev) => ({
+            ...prev,
+            status: "error",
+            message: "Job session lost.",
+            error:
+              "Job not found on the server (the backend may have restarted or run out of memory). Please start a new batch.",
+          }));
+          onNotify?.({
+            message: "Job session lost — please start a new batch",
+            tone: "error",
+          });
+          return;
+        }
+        setPollError(msg);
         timer = setTimeout(poll, 2000);
       }
     };
