@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import gc
 import io
 import os
 import random
@@ -283,6 +284,8 @@ def _generate_single_view(
         square_img = retry_with_backoff(lambda: _call_model("gemini-3.1-flash-image"), max_attempts=3)
     dest_path.parent.mkdir(parents=True, exist_ok=True)
     square_img.save(dest_path, format="PNG")
+    del square_img, contents
+    gc.collect()
     return dest_path
 
 
@@ -380,7 +383,8 @@ def run_generation_pipeline(
         _generate_single_view(client, raw_paths, side_prompt, side_path)
         return piece_idx, front_path, side_path
 
-    max_workers = max(1, int(os.getenv("MAX_IMAGE_WORKERS", "2")))
+    default_workers = "1" if os.getenv("RENDER") else "2"
+    max_workers = max(1, int(os.getenv("MAX_IMAGE_WORKERS", default_workers)))
     with ThreadPoolExecutor(max_workers=max_workers) as executor:
         futures = {
             executor.submit(_render_piece, idx, grp): idx
