@@ -24,10 +24,14 @@ def _build_features_html(meta: ProductMetadata) -> str:
         '<ul class="ps-3">\n'
         f"<li>Material – {meta.material}</li>\n"
         f"<li>Finish – {meta.finish}</li>\n"
-        f"<li>Polish colour – {meta.polish_color} (Customisable on request)</li>\n"
-        '<li>Dimensions: Height: TBD" | Width: TBD" | Depth: TBD"</li>\n'
-        "<li>Handcrafted from natural timber; subtle grain and colour variations make every piece one of a kind.</li>\n"
-        "<li>Actual tones may vary slightly depending on screen calibration and lighting.</li>\n"
+        f"<li>Polish colour – {meta.polish_color}</li>\n"
+        f"<li>Fabric Required: {meta.fabric_required}</li>\n"
+        f"<li>Dimensions: {meta.dimensions}</li>\n"
+        "<li>Teak Wood like all natural materials, has inherent variations in colour and grain pattern. "
+        "Each piece of wood is unique, we celebrate it with all its variations. "
+        "Our pieces are especially handcrafted for you.  Minor variations in size & finish may therefore occur.</li>\n"
+        "<li>Our photographs attempt to represent products as closely to their actual colour. "
+        "However, different screens may tend to alter colour and tonality.</li>\n"
         "</ul>\n"
         '<p class="mt-3"><a href="/pages/product-understanding" class="text-uppercase">'
         "<u><b>Product Understanding & Care Instructions</b></u></a></p>"
@@ -39,7 +43,7 @@ def build_catalog_excel(items: list[CatalogRowItem], output_xlsx_path: Path) -> 
     ws = wb.active
     ws.title = "Catalog"
 
-    headers = ["NAME", "SIZE AND FEATURES", "PRICE", "Category", "CONTENT"]
+    headers = ["PRODUCT IMAGE & NAME", "SIZE AND FEATURES", "PRICE", "Category", "CONTENT"]
     ws.append(headers)
 
     header_font = Font(bold=True)
@@ -83,7 +87,7 @@ def build_catalog_excel(items: list[CatalogRowItem], output_xlsx_path: Path) -> 
         name_cell = ws.cell(
             row=idx,
             column=1,
-            value=f"Option 1: {meta.name_option_1}\nOption 2: {meta.name_option_2}",
+            value=f"{meta.name_option_1}\nOption 2: {meta.name_option_2}",
         )
         name_cell.alignment = Alignment(vertical="bottom", horizontal="left", wrap_text=True)
 

@@ -54,8 +54,10 @@ DESCRIPTION (`short_description`) STYLE RULES:
   "The Kaya Table brings a touch of playful elegance with its rounded wooden top and distinctive fluted edge. Its warm finish and simple pedestal base give it a relaxed, inviting character, making it a charming companion beside a sofa, armchair, or bed."
 
 SPECIFICATION FIELDS:
-- `category`: Clean catalog category (e.g., "Sofas", "Chairs", "Tables", "Side Tables", "Cabinets", "Benches", "Stools").
-- `material`: Accurate materials visible in the piece (e.g., "Solid Teak Wood & Natural Cane").
-- `finish`: Surface finish visible (e.g., "Matte Natural", "Satin Hand-Rubbed").
-- `polish_color`: Polish/stain tone visible (e.g., "Warm Honey Teak", "Natural Walnut", "Raw Oak").
+- `category`: Clean catalog category (e.g., "Consoles & Sideboards", "Dining Chairs", "Sofas", "Accent Chairs", "Bedside & End Tables", "Beds", "Coffee & Center Tables", "Dining Tables").
+- `material`: Accurate materials visible ending with a period (e.g., "Teak Wood & Woven Natural Rattan (Cane).", "Teak Wood & Textured Boucle Upholstery.").
+- `finish`: Surface finish visible (e.g., "Melamine Matt", "Duco Matt", or "Melamine & Duco Matt").
+- `polish_color`: Polish/colour tone with customisation note (e.g., "Dark Walnut (Polish can be customised)" or "Soft Ivory White (Colour & Polish can be customised)").
+- `fabric_required`: "Not Applicable" if there is no upholstery; otherwise estimate realistic metres (e.g., "1.5 metres" for dining chair, "2.5 metres" for armchair, "9 metres" for 3-seater sofa).
+- `dimensions`: Realistic estimated dimensions in inches formatted exactly as `Height: XX" | Width: YY" | Depth: ZZ"`.
 """

@@ -78,16 +78,24 @@ class ProductMetadata(BaseModel):
         description="Second distinct evocative 1-word artisan name + material/piece type."
     )
     category: str = Field(
-        description="Concise furniture category, e.g. 'Sofas', 'Chairs', 'Side Tables', 'Dining Tables', 'Cabinets', 'Benches'."
+        description="Catalog category, e.g. 'Consoles & Sideboards', 'Dining Chairs', 'Sofas', 'Accent Chairs', 'Bedside & End Tables', 'Beds'."
     )
     material: str = Field(
-        description="Primary materials visible, e.g. 'Solid Teak Wood & Natural Cane Rattan'."
+        description="Primary materials visible, ending with a period, e.g. 'Teak Wood & Woven Natural Rattan (Cane).'."
     )
     finish: str = Field(
-        description="Surface finish visible, e.g. 'Matte Natural Hand-Rubbed'."
+        description="Surface finish visible, e.g. 'Melamine Matt', 'Duco Matt', or 'Melamine & Duco Matt'."
     )
     polish_color: str = Field(
-        description="Polish or stain color visible, e.g. 'Warm Honey Teak'."
+        description="Polish or paint color with customisation note, e.g. 'Dark Walnut (Polish can be customised)' or 'Soft Ivory White (Colour & Polish can be customised)'."
+    )
+    fabric_required: str = Field(
+        default="Not Applicable",
+        description="Estimated upholstery fabric needed, e.g. 'Not Applicable' for wood/cane-only pieces, or '1.5 metres', '2.5 metres', '9 metres' for upholstered pieces.",
+    )
+    dimensions: str = Field(
+        default='Height: TBD" | Width: TBD" | Depth: TBD"',
+        description='Estimated standard dimensions in inches, e.g. \'Height: 33" | Width: 26" | Depth: 28"\'.',
     )
     short_description: str = Field(
         description="2 to 3 warm, refined, inviting sentences starting with 'The {name_option_1}...'."
