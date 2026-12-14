@@ -268,6 +268,8 @@ export function ReviewStep({
             src={resolveBackendUrl(img.thumb_url)}
             alt={img.filename}
             draggable={false}
+            loading="lazy"
+            decoding="async"
             className="h-full w-full object-cover select-none"
           />
           <span className="pointer-events-none absolute inset-0 flex items-center justify-center bg-stone-950/0 opacity-0 transition group-hover:bg-stone-950/15 group-hover:opacity-100">

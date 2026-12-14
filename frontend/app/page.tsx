@@ -12,6 +12,7 @@ import {
   startCatalogGeneration,
   uploadAndGroupPhotos,
 } from "@/lib/api";
+import { DEFAULT_STUDIO_PROMPT } from "@/lib/constants";
 import { PhotoGroup, UploadedImage, WizardStep } from "@/lib/types";
 
 const DEFAULT_EXISTING_NAMES =
@@ -20,14 +21,16 @@ const DEFAULT_EXISTING_NAMES =
 export default function HomePage() {
   const [step, setStep] = useState<WizardStep>(1);
 
-  // Step 1 state
+  // Step 1 state (instant default prompt so initial load is 0ms)
   const [files, setFiles] = useState<File[]>([]);
-  const [prompt, setPrompt] = useState<string>("");
-  const [defaultPrompt, setDefaultPrompt] = useState<string>("");
+  const [prompt, setPrompt] = useState<string>(DEFAULT_STUDIO_PROMPT);
+  const [defaultPrompt, setDefaultPrompt] = useState<string>(
+    DEFAULT_STUDIO_PROMPT
+  );
   const [existingNamesText, setExistingNamesText] = useState<string>(
     DEFAULT_EXISTING_NAMES
   );
-  const [isPromptLoading, setIsPromptLoading] = useState<boolean>(true);
+  const [isPromptLoading] = useState<boolean>(false);
   const [isUploading, setIsUploading] = useState<boolean>(false);
   const [uploadError, setUploadError] = useState<string | null>(null);
 
@@ -65,24 +68,18 @@ export default function HomePage() {
 
   useEffect(() => {
     let active = true;
+    // Silently warm up backend and sync default prompt without blocking UI
     fetchDefaultPrompt()
       .then((loadedPrompt) => {
-        if (active) {
-          setPrompt(loadedPrompt);
+        if (active && loadedPrompt) {
           setDefaultPrompt(loadedPrompt);
-        }
-      })
-      .catch((err) => {
-        if (active) {
-          setUploadError(
-            err instanceof Error
-              ? `Could not load default prompt from backend: ${err.message}`
-              : "Could not load default prompt from backend."
+          setPrompt((current) =>
+            current === DEFAULT_STUDIO_PROMPT ? loadedPrompt : current
           );
         }
       })
-      .finally(() => {
-        if (active) setIsPromptLoading(false);
+      .catch(() => {
+        // Ignore cold-start warm-up errors; local DEFAULT_STUDIO_PROMPT is already active
       });
 
     return () => {

@@ -1,3 +1,4 @@
+import { optimizeImagesForUpload } from "./imageResize";
 import {
   JobStatusResponse,
   PhotoGroup,
@@ -40,8 +41,9 @@ export async function fetchDefaultPrompt(): Promise<string> {
 export async function uploadAndGroupPhotos(
   files: File[]
 ): Promise<UploadAndGroupResponse> {
+  const optimizedFiles = await optimizeImagesForUpload(files);
   const formData = new FormData();
-  for (const file of files) {
+  for (const file of optimizedFiles) {
     formData.append("files", file);
   }
   const res = await fetch(`${API_BASE_URL}/api/upload-and-group`, {

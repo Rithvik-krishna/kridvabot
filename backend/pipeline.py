@@ -214,7 +214,7 @@ def group_uploaded_images(client: genai.Client, thumb_paths: list[Path]) -> list
                 response_mime_type="application/json",
                 response_schema=GroupingResult,
                 temperature=0.1,
-                thinking_config=types.ThinkingConfig(thinking_budget=1024),
+                thinking_config=types.ThinkingConfig(thinking_budget=2048),
             ),
         )
         if resp.parsed is not None and isinstance(resp.parsed, GroupingResult):
@@ -292,10 +292,17 @@ def _generate_single_view(
 def _generate_product_metadata(
     client: genai.Client,
     front_image_path: Path,
+    side_image_path: Path,
     used_first_words: set[str],
 ) -> ProductMetadata:
     prompt = build_metadata_prompt(list(used_first_words))
-    contents: list[object] = [prompt, _image_to_part(front_image_path, mime_type="image/png")]
+    contents: list[object] = [
+        prompt,
+        "Front studio view:",
+        _image_to_part(front_image_path, mime_type="image/png"),
+        "Side studio view:",
+        _image_to_part(side_image_path, mime_type="image/png"),
+    ]
 
     def _call() -> ProductMetadata:
         resp = client.models.generate_content(
@@ -304,8 +311,8 @@ def _generate_product_metadata(
             config=types.GenerateContentConfig(
                 response_mime_type="application/json",
                 response_schema=ProductMetadata,
-                temperature=0.4,
-                thinking_config=types.ThinkingConfig(thinking_budget=0),
+                temperature=0.35,
+                thinking_config=types.ThinkingConfig(thinking_budget=1024),
             ),
         )
         if resp.parsed is not None and isinstance(resp.parsed, ProductMetadata):
@@ -379,8 +386,12 @@ def run_generation_pipeline(
         front_path = output_dir / f"piece_{piece_idx:02d}_front.png"
         side_path = output_dir / f"piece_{piece_idx:02d}_side.png"
 
-        _generate_single_view(client, raw_paths, front_prompt, front_path)
-        _generate_single_view(client, raw_paths, side_prompt, side_path)
+        # Generate Front and Side views concurrently (2x faster per piece)
+        with ThreadPoolExecutor(max_workers=2) as view_pool:
+            f_front = view_pool.submit(_generate_single_view, client, raw_paths, front_prompt, front_path)
+            f_side = view_pool.submit(_generate_single_view, client, raw_paths, side_prompt, side_path)
+            f_front.result()
+            f_side.result()
         return piece_idx, front_path, side_path
 
     default_workers = "1" if os.getenv("RENDER") else "2"
@@ -417,7 +428,7 @@ def run_generation_pipeline(
 
     for piece_idx in range(1, total_pieces + 1):
         front_path, side_path = rendered_pieces[piece_idx]
-        meta = _generate_product_metadata(client, front_path, used_first_words)
+        meta = _generate_product_metadata(client, front_path, side_path, used_first_words)
         catalog_items.append(CatalogRowItem(front_image_path=front_path, metadata=meta))
 
         slug = _slugify(meta.name_option_1)
