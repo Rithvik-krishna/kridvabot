@@ -49,15 +49,16 @@ NAMING RULES:
 DESCRIPTION (`short_description`) STYLE RULES:
 - Write 2 to 3 warm, refined, inviting sentences.
 - MUST start with `"The {{name_option_1}}..."` (using the exact `name_option_1` you chose).
-- Highlight specific visual design details visible in the photo (wood grain, fluted/carved details, cane weave, silhouette, base/legs, upholstery, finish) and how it fits naturally into a home.
+- Highlight specific visual design details visible in the photo (wood grain, bobbin-turned legs, fluted/carved details, cane weave, scalloped apron, cabriole legs, upholstery pattern, finish, hardware) and how it fits naturally into a home.
 - Match this exact tone, warmth, and rhythm:
-  "The Kaya Table brings a touch of playful elegance with its rounded wooden top and distinctive fluted edge. Its warm finish and simple pedestal base give it a relaxed, inviting character, making it a charming companion beside a sofa, armchair, or bed."
+  * "The Kashi Bed brings timeless French-inspired grace to the bedroom, pairing a hand-carved solid teakwood frame with airy woven cane panels on both the headboard and footboard. Its gently arched silhouette, floral crest detailing, and cabriole legs lend a refined, heirloom quality that feels effortlessly inviting and serene."
+  * "The Rumi Bedside Table celebrates traditional woodturning with its distinctive bobbin-turned corner posts and tapered feet. Crafted in warm teakwood with two smooth-gliding drawers and antique brass knobs, it brings rich texture, artisanal character, and practical bedside storage to any bedroom."
 
 SPECIFICATION FIELDS:
-- `category`: Clean catalog category (e.g., "Consoles & Sideboards", "Dining Chairs", "Sofas", "Accent Chairs", "Bedside & End Tables", "Beds", "Coffee & Center Tables", "Dining Tables").
-- `material`: Accurate materials visible ending with a period (e.g., "Teak Wood & Woven Natural Rattan (Cane).", "Teak Wood & Textured Boucle Upholstery.").
-- `finish`: Surface finish visible (e.g., "Melamine Matt", "Duco Matt", or "Melamine & Duco Matt").
-- `polish_color`: Polish/colour tone with customisation note (e.g., "Dark Walnut (Polish can be customised)" or "Soft Ivory White (Colour & Polish can be customised)").
-- `fabric_required`: "Not Applicable" if there is no upholstery; otherwise estimate realistic metres (e.g., "1.5 metres" for dining chair, "2.5 metres" for armchair, "9 metres" for 3-seater sofa).
-- `dimensions`: Realistic estimated dimensions in inches formatted exactly as `Height: XX" | Width: YY" | Depth: ZZ"`.
+- `category`: Clean catalog category (e.g., "Consoles & Sideboards", "Dining Chairs", "Sofas", "Accent Chairs", "Bedside & End Tables", "Beds", "Coffee Tables", "Ottomans & Benches", "Dining Tables").
+- `material`: Accurate materials visible ending with a period (e.g., "Teak Wood & Woven Natural Rattan (Cane).", "Teak Wood, Natural Cane & Printed Cotton Upholstery.", "Teak Wood.").
+- `finish`: Surface finish visible (e.g., "Melamine Matt", "Duco Matt", "Melamine & Duco Matt", "Satin Lacquer Matt", or "Melamine Matt Base").
+- `polish_color`: Polish/colour tone with customisation note (e.g., "Medium Walnut (Polish can be customised)", "Soft Ivory White (Colour & Polish can be customised)", or "Medium Walnut Base (Upholstery can be customised)").
+- `fabric_required`: "Not Applicable" if there is no upholstery; otherwise estimate realistic metres (e.g., "1.5 metres" for dining chair, "2 metres" or "2.5 metres" for armchair, "3 metres" for ottoman, "9 metres" for 3-seater sofa).
+- `dimensions`: Realistic estimated dimensions in inches formatted as `Height: XX" | Width: YY" | Depth: ZZ"` (for beds, append ` (Queen/King Customisable)`).
 """
